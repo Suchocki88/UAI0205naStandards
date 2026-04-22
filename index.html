@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Standards: Lesson 2.5 - From Chaos to Comedy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .standards-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #764ba2;
+        }
+
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 2, Lesson 2.5: From Chaos to Comedy - Lab Day (Open-Ended Investigation)</div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">??? Print Standards</button>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 2.5</strong> is a hands-on Lab Day where students conduct open-ended investigations into AI capabilities through systematic experimentation. Students test structured vs. unstructured prompts (Part A) and explore knowledge boundaries across different domains (Part B). This inquiry-based approach aligns with standards emphasizing scientific practices, research skills, collaborative investigation, data collection, pattern analysis, and evidence-based reasoning.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                  <option value="tennessee">Tennessee</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 emphasizes systematic investigation, collaborative inquiry, and digital tool evaluation through hands-on AI experimentation, aligning with Texas standards for technology applications, ELA, and scientific practices.
+                    </div>
+
+                    <h3>Technology Applications Standards (Middle School)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§126.44(c)(1)(A)</div>
+                        <div class="standard-description">Identify, create, and use files in various formats such as text, raster and vector graphics, video, and audio files.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students create and organize field journal documentation (text files) systematically recording AI experiments, prompts, outputs, and analytical observations across both investigation phases.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§126.44(c)(2)(A)</div>
+                        <div class="standard-description">Formulate and execute a plan collaboratively with peers that addresses a problem and propose a solution using digital tools.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students work solo or in pairs to formulate experimental plans addressing "How does AI handle different requests?" and "What are AI's knowledge boundaries?" then execute systematic investigations using the Alia AI interface as their digital tool.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§126.44(c)(2)(C)</div>
+                        <div class="standard-description">Demonstrate and advocate for legal and ethical behaviors when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students engage ethically with AI systems, documenting observations honestly without attempting to "trick" the system, and using technology appropriately for educational investigation rather than misuse.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§126.44(c)(5)(A)</div>
+                        <div class="standard-description">Analyze and evaluate the appropriateness of digital tools for a variety of tasks.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part B specifically requires students to evaluate AI's appropriateness for different tasks by testing knowledge boundaries across common vs. specialized domains, recent vs. historical information, and popular vs. niche topics.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§126.44(c)(6)(A)</div>
+                        <div class="standard-description">Create complex original products that include new digital content using digital tools individually and collaboratively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation constitutes original products combining experimental design, systematic data collection, comparative analysis, and evidence-based conclusions about AI capabilities.</div>
+                    </div>
+
+                    <h3>English Language Arts & Reading Standards (Grade 8)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§110.36(b)(1)</div>
+                        <div class="standard-description">Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--beginning reading and writing.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Collaborative experimentation requires active listening to partner observations, speaking clearly about findings, reading AI responses analytically, and writing detailed documentation that captures both specific outputs and broader patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§110.36(b)(5)(F)</div>
+                        <div class="standard-description">Make inferences and use evidence to support understanding.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students make inferences about AI capabilities based on observed response patterns (e.g., "AI provides better responses to structured prompts"), then use collected experimental evidence to support these claims about how training data and prompt design affect performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§110.36(b)(12)(A)</div>
+                        <div class="standard-description">Compose informational texts, including multi-paragraph essays that convey information about a topic using a clear controlling idea or thesis statement and supporting evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires composing informational text about AI capabilities organized around clear controlling ideas ("structured prompts yield clearer responses," "AI knows mainstream topics better than niche ones") supported by specific experimental evidence from multiple trials.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">§110.36(b)(13)(A)</div>
+                        <div class="standard-description">Identify and use the more common graphic features and graphic elements found in various types of media.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students organize documentation using structured formats (tables comparing prompt types, lists of knowledge strengths/weaknesses) that make patterns in AI behavior visible and analyzable.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Content Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses California Computer Science Standards and Common Core ELA standards through systematic investigation of computational systems and evidence-based documentation of findings.
+                    </div>
+
+                    <h3>California Computer Science Standards (Grades 6-8)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.DA.8</div>
+                        <div class="standard-description">Collect data using computational tools and transform the data to make it more useful and reliable.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students collect data (AI responses to various prompts) using computational tools (Alia AI interface), then transform raw outputs into organized documentation that reveals patterns in AI capabilities, making observations more useful for analysis and discussion.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.DA.9</div>
+                        <div class="standard-description">Test and analyze the effects of changing variables while using computational models.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part A systematically tests the variable of prompt structure (structured vs. unstructured), analyzing effects on response quality. Part B tests the variable of topic domain (common/specialized, popular/niche), analyzing effects on AI knowledge depth.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.13</div>
+                        <div class="standard-description">Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students decompose the large question "What can AI do?" into two manageable subproblems: (A) How does prompt structure affect responses? and (B) What knowledge domains show strength vs. weakness? This decomposition makes the investigation tractable and systematic.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.17</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases and users.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using a range of "test cases" (different prompt structures, different knowledge domains, different specificity levels) to understand system capabilities and refine their mental model of what AI can and cannot do.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.IC.20</div>
+                        <div class="standard-description">Compare tradeoffs associated with computing technologies that affect people's everyday activities and career options.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> By discovering AI strengths (quick responses, broad general knowledge) and limitations (struggles with niche topics, requires clear structure), students understand real-world tradeoffs: Where does AI enhance human capabilities? Where are human skills still essential?</div>
+                    </div>
+
+                    <h3>Common Core ELA/Literacy Standards (California Adopted)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">WHST.6-8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts, including the narration of scientific procedures/experiments or technical processes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires writing about experimental procedures (what prompts were tested, how trials were structured), explaining what was discovered about AI capabilities through systematic investigation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">WHST.6-8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question (including a self-generated question), drawing on several sources and generating additional related, focused questions that allow for multiple avenues of exploration.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab constitutes a research project with two driving questions, requiring students to draw on multiple "sources" (different prompt trials, different knowledge domains). Students generate focused follow-up questions as they discover interesting patterns worth deeper exploration.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">WHST.6-8.9</div>
+                        <div class="standard-description">Draw evidence from informational texts to support analysis, reflection, and research.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students draw evidence from AI response "texts" to support their analysis of patterns, reflecting on what these patterns reveal about training data's role in AI capabilities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions (one-on-one, in groups, and teacher-led) with diverse partners on grade 8 topics, texts, and issues, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires continuous collaboration: students discuss what prompts to test, compare observations about AI responses, build on each other's discoveries, and work toward shared understanding of AI capabilities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">RST.6-8.3</div>
+                        <div class="standard-description">Follow precisely a multistep procedure when carrying out experiments, taking measurements, or performing technical tasks.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students follow multistep procedures: (1) formulate prompts, (2) submit to AI, (3) observe responses, (4) document quality and patterns, (5) compare across conditions, (6) draw conclusions about capabilities.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses Florida's digital literacy, computer science, and ELA standards through hands-on investigation of AI systems using scientific methodology.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.K12.MTR.1.1</div>
+                        <div class="standard-description">Actively participate in effortful learning both individually and collectively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students engage in effortful learning through sustained investigation: designing prompts, analyzing responses, documenting patterns, and synthesizing findings over 40+ minutes of focused experimentation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.K12.MTR.4.1</div>
+                        <div class="standard-description">Engage in discussions that reflect on the mathematical thinking of self and others.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pairs engage in discussions reflecting on computational thinking: "Why did AI respond differently to these two prompts?" "What pattern explains AI's knowledge boundaries?" Students build understanding through collective reasoning.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.68.CS-CS.1.2</div>
+                        <div class="standard-description">Model how computer hardware and software work together as a system to accomplish tasks.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop a model of how AI systems work: hardware processes inputs (prompts), software (trained model) generates outputs based on learned patterns from training data, and system limitations reflect training data boundaries.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.68.CS-CC.1.3</div>
+                        <div class="standard-description">Identify ways that computational systems might limit access for some users and discuss ways to address them.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> By discovering AI knowledge gaps (struggles with niche topics, local information, recent events), students identify system limitations that might disadvantage users seeking information in those domains.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.68.CS-CS.2.1</div>
+                        <div class="standard-description">Explain how abstractions hide the underlying implementation details of computing systems embedded in everyday objects.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students interact with AI through a simple chat interface (abstraction) while discovering underlying implementation details: the system learned from training data, uses pattern recognition, and has capabilities directly tied to what it was trained on.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.68.CS-PC.2.3</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases, based on anticipating common errors and user behavior.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse "test cases" (structured/unstructured prompts, common/obscure topics, different domains) to understand how the system behaves across different input conditions.</div>
+                    </div>
+
+                    <h3>ELA Standards (Florida BEST Standards)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.8.C.1.5</div>
+                        <div class="standard-description">Improve writing by planning, revising, and editing, considering feedback from adults and peers.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation improves through iterative process: students plan what to document, revise observations as patterns emerge, and can share findings with partners for collaborative refinement.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.8.C.5.1</div>
+                        <div class="standard-description">Conduct research to answer a question, drawing on multiple reliable and valid sources, and generating additional questions for further research.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students conduct research answering "What are AI's capabilities and limitations?" through multiple experimental "sources" (different prompt trials, different knowledge domains), generating follow-up questions as interesting patterns emerge.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.8.V.1.3</div>
+                        <div class="standard-description">Apply knowledge of context clues, figurative language, word relationships, reference materials, and/or background knowledge to determine the meaning of multiple-meaning words.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students must interpret AI responses in context, determining when outputs are high-quality vs. vague, and understanding technical vocabulary around AI capabilities (e.g., "training data," "knowledge boundaries," "structured prompts").</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 aligns with New York's Computer Science and Digital Fluency Standards, as well as ELA standards for research and collaborative inquiry.
+                    </div>
+
+                    <h3>Computer Science and Digital Fluency Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.DL.1</div>
+                        <div class="standard-description">Type proficiently on a keyboard.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students type extensive text during the lab: crafting varied prompts for AI testing, documenting observations in field journals, and recording AI outputs for comparison and analysis.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.DL.2</div>
+                        <div class="standard-description">Communicate and work collaboratively with others using digital tools to support individual learning and contribute to the learning of others.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pairs use digital tools (AI interface, documentation software) collaboratively: one student might prompt while another documents, students compare findings, and shared observations support collective understanding of AI capabilities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.DL.5</div>
+                        <div class="standard-description">Transfer knowledge and understanding of technology to engage in or adapt to new technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students transfer understanding from previous lessons (AI learns from examples) to engage with AI investigation: they understand why structured prompts might work better, why training data determines knowledge boundaries.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.CT.4</div>
+                        <div class="standard-description">Implement a program using a combination of student-defined and third-party functions to organize the computation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> While not writing code, students organize their computational investigation using a structured approach: defining investigation questions (student-defined framework) and using third-party tools (AI system) to generate data for analysis.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.CT.8</div>
+                        <div class="standard-description">Develop a program that effectively uses control structures in order to create a computer program for practical intent, personal expression, or to address a societal issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop an investigation "program" with control structures: if AI struggles with a topic, test related topics; if structured prompts work better, test varying levels of structure. This systematic approach addresses the societal issue of understanding AI capabilities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.CT.9</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases, based on anticipating common errors and user behavior.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse test cases: very structured vs. very vague prompts, extremely common vs. extremely obscure topics, anticipating how these conditions will affect AI performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.IC.3</div>
+                        <div class="standard-description">Debate issues of ethics related to real world computing technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Discovering AI limitations raises ethical issues: Is it appropriate to use AI for tasks where it has knowledge gaps? How might relying on AI disadvantage people with niche interests or local knowledge needs?</div>
+                    </div>
+
+                    <h3>ELA Standards (New York Next Generation)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journals require informative/explanatory writing examining the topic of AI capabilities, organizing observations across two investigation types, analyzing patterns in how AI responds to different conditions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question (including a self-generated question), drawing on several sources and generating additional related, focused questions that allow for multiple avenues of exploration.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The 40-minute investigation constitutes a short research project with self-generated questions (students choose specific prompts to test), drawing on multiple experimental trials as "sources," generating follow-up questions as patterns emerge.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaborative discussion: partners propose prompts, share observations, build on each other's discoveries, and jointly develop understanding of AI patterns.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses Pennsylvania's standards for Science and Technology, ELA, and Career Education through systematic investigation and documentation of technological systems.
+                    </div>
+
+                    <h3>Science and Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3.4.10.A</div>
+                        <div class="standard-description">Explain concepts about the structure and properties of matter.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> While focused on AI rather than physical matter, students explore the "structure" of AI systems (trained on data, uses pattern matching) and "properties" (strengths in common topics, weaknesses in niche domains, sensitive to prompt structure).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3.6.10.A</div>
+                        <div class="standard-description">Explain biotechnologies that relate to related technologies of propagating, growing, maintaining, adapting, treating, and converting.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students explore information technology that relates to processing (converting prompts to responses), adapting (different outputs for different inputs), and maintaining (consistency based on training data patterns).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3.7.10.A</div>
+                        <div class="standard-description">Describe the safe and appropriate use of tools, materials, and techniques to answer questions and solve problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students learn safe and appropriate use of AI tools: ethical prompting (not attempting to "break" the system), systematic testing (controlled comparisons), and appropriate documentation (honest observation without fabricating results).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3.7.10.B</div>
+                        <div class="standard-description">Apply appropriate tools, materials, and processes to solve specific problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students apply appropriate investigative processes (systematic prompt variation, domain comparison) and documentation tools (field journals) to solve the problem of understanding AI capabilities and limitations.</div>
+                    </div>
+
+                    <h3>ELA Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.4.8.B</div>
+                        <div class="standard-description">Identify and introduce the topic clearly, including a preview of what is to follow.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires clear introduction of investigation topics: "Testing how prompt structure affects AI responses" and "Mapping AI knowledge boundaries across domains."</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.4.8.V</div>
+                        <div class="standard-description">Conduct short research projects to answer a question (including a self-generated question), drawing on several sources and generating additional related, focused questions for further research and investigation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab is a research project investigating AI capabilities through multiple experimental "sources" (different prompt types, different knowledge domains), with students generating focused follow-up questions as patterns emerge.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CC.1.5.8.A</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions, on grade-level topics, texts, and issues, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based investigation requires continuous collaborative discussion about AI responses, building shared understanding by comparing observations and jointly interpreting patterns.</div>
+                    </div>
+
+                    <h3>Career Education and Work Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">13.1.8.A</div>
+                        <div class="standard-description">Relate careers to individual interests, abilities, and aptitudes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI capabilities helps students envision future careers: fields where AI augments human work (leveraging AI strengths), fields where human skills remain essential (addressing AI limitations).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">13.3.8.B</div>
+                        <div class="standard-description">Identify and demonstrate teamwork skills needed for success in the workplace.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation develops workplace teamwork skills: task coordination (one prompts, one documents), communication (discussing observations), collaboration (building shared understanding), and shared problem-solving (interpreting patterns together).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 aligns with Illinois standards for Computer Science, ELA, and Career Development through hands-on investigation of computational systems and collaborative inquiry.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.CS.1</div>
+                        <div class="standard-description">Explain how abstractions hide the underlying implementation details of computing systems embedded in everyday objects.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students interact with AI through a simple interface (abstraction) while discovering underlying implementation: the system learned from training data, recognizes patterns, and produces outputs constrained by what it was trained on.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.NI.2</div>
+                        <div class="standard-description">Model the role of protocols in transmitting data across networks and the Internet.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students model the "protocol" of human-AI interaction: humans provide structured inputs (prompts), AI processes through trained patterns, system returns outputs based on learned knowledge—a systematic exchange pattern.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.DA.7</div>
+                        <div class="standard-description">Evaluate the ability of models and simulations to test and support the refinement of hypotheses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students evaluate AI's ability to serve as a model for investigating hypotheses: "Does structure improve responses?" "Does training data determine knowledge boundaries?" Testing across conditions refines these hypotheses.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.DA.8</div>
+                        <div class="standard-description">Evaluate the trade-offs in how data elements are organized and where data is stored.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students discover trade-offs in AI knowledge organization: broad training data enables wide knowledge but limits depth in niche areas; focusing on common topics means gaps in specialized or local knowledge.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.AP.4</div>
+                        <div class="standard-description">Design and iteratively develop computational artifacts for practical intent, personal expression, or to address a societal issue by using events to initiate instructions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students iteratively develop investigation methodology: if initial prompts don't reveal patterns, refine prompts; if one domain shows gaps, test related domains. This iterative approach addresses understanding AI's societal role.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.AP.8</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases and users.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse test cases: highly structured vs. vague prompts, popular vs. obscure topics, recent vs. historical information, common vs. specialized knowledge.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">9-12.IC.25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> By discovering AI's strengths and limitations, students can evaluate where AI deployment is beneficial (tasks requiring broad general knowledge, quick responses) vs. potentially harmful (tasks requiring niche expertise, local knowledge, recent information).</div>
+                    </div>
+
+                    <h3>ELA Standards (Illinois Adopted Common Core)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journals require informative writing examining AI capabilities, selecting relevant observations, organizing findings across investigation types, and analyzing patterns in system performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question, drawing on several sources and generating additional related, focused questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab is a research project with two driving questions, requiring multiple experimental trials (sources) and generating follow-up questions: "Why does AI struggle here?" "What other topics might show similar patterns?"</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaboration: proposing prompts, sharing observations, discussing patterns, building shared understanding through dialogue.</div>
+                    </div>
+
+                    <h3>Career Development Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CD.B.2</div>
+                        <div class="standard-description">Demonstrate teamwork and collaboration skills while working toward an organizational goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pairs work collaboratively toward the shared goal of understanding AI capabilities, demonstrating teamwork through coordinated experimentation, shared documentation, and collective sense-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio Learning Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses Ohio's Computer Science, ELA, and Technology standards through systematic investigation and evidence-based documentation of AI system capabilities.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.D.8.a</div>
+                        <div class="standard-description">Evaluate the tradeoffs in how data elements are organized and where data is stored.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students discover tradeoffs in how AI training data is organized: breadth of knowledge (many topics) vs. depth (detailed expertise), common knowledge (well-represented) vs. niche knowledge (underrepresented in training).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.D.8.b</div>
+                        <div class="standard-description">Test and analyze the effects of changing variables while using computational models.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part A tests the variable of prompt structure (structured vs. unstructured), analyzing effects on response quality. Part B tests the variable of knowledge domain (common/specialized, popular/niche), analyzing effects on AI performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.T.8.a</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse test cases: very structured vs. vague prompts, mainstream vs. obscure topics, common vs. specialized knowledge, testing across multiple trials to identify consistent patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.T.8.b</div>
+                        <div class="standard-description">Identify and fix errors using a systematic approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> When AI produces unexpected or low-quality responses, students systematically investigate: Was the prompt too vague? Is this topic underrepresented in training data? They refine prompts to test these hypotheses.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.IC.8.a</div>
+                        <div class="standard-description">Propose potential solutions to increase accessibility and usability of current technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Discovering AI limitations (struggles with niche topics, requires structured prompts) leads to proposing solutions: training on more diverse data, improving interface to guide users toward effective prompts.</div>
+                    </div>
+
+                    <h3>ELA Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation examines the topic of AI capabilities, organizing observations across two investigation types, analyzing patterns through selection of relevant evidence from experimental trials.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question (including a self-generated question), drawing on several sources and generating additional related, focused questions that allow for multiple avenues of exploration.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The investigation is a research project answering self-generated questions about AI capabilities, drawing on multiple experimental trials (sources), generating focused follow-up questions as interesting patterns emerge during exploration.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaboration: partners propose what to test, share observations, discuss interpretations, build on each other's insights to develop shared understanding of AI capabilities.</div>
+                    </div>
+
+                    <h3>Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">T.8.4</div>
+                        <div class="standard-description">Apply research strategies to gather information suitable for the task and evaluate credibility.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students apply systematic research strategies (controlled prompt variation, domain comparison) and evaluate AI response credibility by testing across conditions and comparing performance across knowledge domains.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 aligns with Georgia's standards for Computer Science, ELA, and Digital Learning through hands-on investigation requiring systematic experimentation and collaborative documentation.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CSF.6-8.13.2</div>
+                        <div class="standard-description">Analyze and interpret data using data analysis tools and techniques.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students collect data (AI responses across conditions) and analyze using comparative techniques: identifying quality differences between structured vs. unstructured prompts, mapping knowledge strengths vs. weaknesses across domains.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CSF.6-8.13.3</div>
+                        <div class="standard-description">Test and analyze the effects of changing the variables in a computational model.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part A changes the variable of prompt structure, analyzing effects on response quality. Part B changes the variable of topic domain (common/specialized, popular/niche), analyzing effects on AI knowledge depth and accuracy.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CSF.6-8.15.1</div>
+                        <div class="standard-description">Systematically test programs using a range of inputs to test program behavior.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse inputs (different prompt structures, different topic domains, different specificity levels) to understand how the system behaves across varied conditions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CSF.6-8.16.2</div>
+                        <div class="standard-description">Discuss issues of bias and accessibility in the design of existing technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Discovering AI knowledge gaps raises accessibility issues: users seeking niche information, local knowledge, or recent events may find AI less useful—revealing how training data creates unequal access to quality responses.</div>
+                    </div>
+
+                    <h3>ELA Standards (Georgia Adopted Common Core)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE8W2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires informative writing about AI capabilities, organizing observations across investigation types, analyzing patterns by selecting relevant evidence from systematic trials.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE8W7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question (including a self-generated question), drawing on several sources and generating additional related, focused questions that allow for multiple avenues of exploration.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab constitutes a research project investigating student-generated questions about AI capabilities, drawing on multiple experimental trials, generating focused follow-up questions as patterns emerge during systematic exploration.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE8SL1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires continuous collaborative discussion: proposing what to test, sharing observations about AI responses, building on partner insights to develop shared understanding of capability patterns.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses North Carolina's Computer Science, ELA, and Digital Learning standards through systematic investigation and collaborative documentation of AI system capabilities.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.DA.1</div>
+                        <div class="standard-description">Understand that different tools to analyze data yield different results.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students discover that different "tools" (prompt structures) yield different results from AI: structured prompts produce clearer responses, vague prompts produce vaguer outputs—demonstrating how methodology affects data quality.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.DA.2</div>
+                        <div class="standard-description">Collect and organize data in a visually appropriate format.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires organizing data (AI responses, observed patterns) in formats that make comparisons visible: tables contrasting structured vs. unstructured prompts, lists of knowledge strengths vs. weaknesses.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.DL.2</div>
+                        <div class="standard-description">Evaluate computational artifacts with regard to improving their beneficial effects and reducing harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI strengths and limitations enables evaluation: Where would AI deployment be beneficial (quick responses to common questions)? Where might it cause harm (providing confident-seeming but inaccurate answers in domains with knowledge gaps)?</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.IC.1</div>
+                        <div class="standard-description">Identify how computing systems have revolutionized elements of culture.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Hands-on investigation of AI capabilities helps students understand how these systems are revolutionizing information access, content creation, and decision-making across cultural domains.</div>
+                    </div>
+
+                    <h3>ELA Standards (NC Adopted Common Core)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journals require informative writing examining AI capabilities, selecting relevant observations from trials, organizing findings across investigation types, analyzing patterns in system performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question, drawing on several sources and generating additional related, focused questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The investigation is a research project answering questions about AI capabilities through multiple experimental trials (sources), with students generating focused follow-up questions as interesting patterns emerge.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaboration: discussing what to test, sharing observations, comparing findings, building shared understanding through dialogue and joint interpretation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan K-12 Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses Michigan's Computer Science, ELA, and Educational Technology standards through hands-on investigation requiring systematic experimentation and collaborative inquiry.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.DA.IM.a</div>
+                        <div class="standard-description">Refine effective computational models through testing and refinement to improve their fit to the real-world data or phenomena they simulate.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop mental models of AI capabilities through testing: when models don't match observations (unexpected responses), they refine understanding by testing additional cases to improve their mental model's accuracy.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.DA.CVT.a</div>
+                        <div class="standard-description">Collect data using computational tools and transform the data to make it more useful and reliable.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students collect data (AI responses) using computational tools (AI interface), then transform raw outputs into organized documentation revealing patterns, making observations more useful for analysis and discussion.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.PD.3</div>
+                        <div class="standard-description">Document programs in order to make them easier to follow, test, and debug.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation serves similar purpose: recording what was tested and what happened makes the investigation easier to follow, enables identification of patterns, and supports debugging when results don't match expectations.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.PD.4</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse test cases: structured vs. unstructured prompts, common vs. obscure topics, different knowledge domains, running multiple trials to identify consistent patterns vs. anomalies.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.IC.SI.1</div>
+                        <div class="standard-description">Collaborate and consider diverse perspectives to improve computational artifacts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation brings diverse perspectives: different students notice different patterns, suggest different prompts to test, and contribute varied interpretations that collectively improve understanding of AI capabilities.</div>
+                    </div>
+
+                    <h3>ELA Standards (Michigan Adopted Common Core)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journals require informative writing examining AI capabilities: selecting relevant observations from trials, organizing findings across investigation types, analyzing patterns through evidence-based reasoning.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question (including a self-generated question), drawing on several sources and generating additional related, focused questions that allow for multiple avenues of exploration.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab is a research project investigating student-generated questions about AI, drawing on multiple experimental trials as sources, generating focused follow-up questions that emerge during systematic exploration.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaboration: discussing investigation strategy, sharing observations, building on partner insights, expressing findings clearly through shared documentation.</div>
+                    </div>
+
+                    <h3>Educational Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ET.8.1</div>
+                        <div class="standard-description">Demonstrate appropriate use of technology for learning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use AI technology appropriately for learning: asking genuine investigative questions, documenting honest observations, using the tool systematically to understand its capabilities rather than misusing it.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses Virginia's Computer Science, ELA, and Technology standards through systematic investigation and collaborative documentation of computational systems.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.CT.1</div>
+                        <div class="standard-description">Decompose problems into smaller, manageable tasks to facilitate problem-solving.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students decompose the large problem "What can AI do?" into two manageable tasks: (A) testing how prompt structure affects responses, and (B) mapping knowledge boundaries across domains. This decomposition makes investigation systematic and tractable.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.DA.1</div>
+                        <div class="standard-description">Analyze, interpret, and evaluate data using computational tools.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students collect AI response data through computational tools (AI interface), then analyze and interpret patterns: comparing quality across prompt structures, evaluating knowledge boundaries across domains.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.1</div>
+                        <div class="standard-description">Systematically test and refine programs and computational artifacts through an iterative process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using varied inputs (different prompt types, different topics), refining their investigation approach iteratively: if initial prompts don't reveal patterns, students adjust and retest.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.IC.1</div>
+                        <div class="standard-description">Identify ways that computational systems might limit access for some users and propose solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Discovering AI knowledge gaps (struggles with niche topics, local information, recent events) reveals how systems limit access: users needing specialized information find AI less useful, raising equity concerns about unequal utility.</div>
+                    </div>
+
+                    <h3>ELA Standards (Virginia Adopted Standards)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.7</div>
+                        <div class="standard-description">Write in a variety of forms, including narrative, expository, persuasive, and reflective, with an emphasis on expository and persuasive writing.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation emphasizes expository writing: explaining what was tested, conveying observations clearly, organizing findings logically, and analyzing patterns in AI performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.8</div>
+                        <div class="standard-description">Edit writing for correct grammar, capitalization, punctuation, spelling, sentence structure, and paragraphing.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Documentation requires clear, correct writing so observations can be understood later and shared with others, developing attention to writing mechanics in authentic context.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">8.1</div>
+                        <div class="standard-description">Use effective communication skills in group activities.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires effective communication: articulating what to test, describing observations clearly, listening to partner insights, collaboratively interpreting patterns.</div>
+                    </div>
+
+                    <h3>Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">T.6-8.2</div>
+                        <div class="standard-description">Develop skills to use technology effectively and ethically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop effective AI use (crafting clear prompts, systematic testing) and ethical use (honest documentation, appropriate investigation without attempting to misuse the system).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State K-12 Learning Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 addresses Washington's Computer Science, ELA, and Educational Technology standards through hands-on investigation requiring systematic experimentation and evidence-based reasoning.
+                    </div>
+
+                    <h3>Computer Science Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.13</div>
+                        <div class="standard-description">Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students decompose "understanding AI capabilities" into component investigations: testing prompt structure effects (Part A) and mapping knowledge boundaries (Part B), making the complex problem manageable.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.AP.17</div>
+                        <div class="standard-description">Systematically test and refine programs using a range of test cases and users.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically test AI using diverse test cases: highly structured vs. vague prompts, mainstream vs. obscure topics, common vs. specialized knowledge, identifying patterns across multiple trials.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.DA.09</div>
+                        <div class="standard-description">Test and analyze the effects of changing variables while using computational models.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part A systematically changes the variable of prompt structure, analyzing effects on response quality. Part B changes the variable of topic domain, analyzing effects on AI knowledge depth and accuracy.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.IC.20</div>
+                        <div class="standard-description">Compare tradeoffs associated with computing technologies that affect people's everyday activities and career options.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI strengths (broad knowledge, quick responses) and limitations (niche gaps, requires clear prompts) reveals tradeoffs: Where does AI enhance human work? Where are human skills irreplaceable?</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6-8.NI.04</div>
+                        <div class="standard-description">Model the role of protocols in transmitting data across networks and the Internet.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students observe the "protocol" of human-AI interaction: user provides input (prompt), system processes through learned patterns, system returns output—a systematic exchange following predictable patterns.</div>
+                    </div>
+
+                    <h3>ELA Standards (Washington Adopted Common Core)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine a topic and convey ideas, concepts, and information through the selection, organization, and analysis of relevant content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journals require informative writing examining AI capabilities: selecting relevant observations, organizing findings across investigation types, analyzing patterns through systematic comparison.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.8.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question, drawing on several sources and generating additional related, focused questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The investigation is a research project answering questions about AI capabilities, drawing on multiple experimental trials (sources), generating focused follow-up questions as patterns emerge during exploration.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.8.1</div>
+                        <div class="standard-description">Engage effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaboration: proposing what to test, sharing observations, discussing interpretations, building shared understanding through dialogue.</div>
+                    </div>
+
+                    <h3>Educational Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">ISTE 1.c</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use AI responses as feedback to refine their prompts: if responses are vague, students adjust to more structured prompts, iteratively improving their ability to elicit useful outputs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 develops digital literacy, research skills, and collaborative inquiry essential for college and career readiness through systematic AI investigation.
+                    </div>
+
+                    <h3>English Language Arts Standards</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.9-10.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas, concepts, and information clearly and accurately through the effective selection, organization, and analysis of content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires students to examine complex observations about AI capabilities, organizing findings across two investigation types, analyzing patterns through effective selection of supporting evidence.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">W.9-10.7</div>
+                        <div class="standard-description">Conduct short as well as more sustained research projects to answer a question or solve a problem; narrow or broaden the inquiry when appropriate.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab constitutes a sustained research project investigating "What can AI do well and what are its limitations?" Students narrow inquiry by testing specific variables (prompt structure, knowledge domains) through systematic experimentation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires continuous collaboration: students initiate discussions about what to test, participate by sharing observations, build on partner discoveries, and express findings clearly.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">RI.9-10.1</div>
+                        <div class="standard-description">Cite strong and thorough textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students cite specific AI outputs as evidence supporting their analysis of capabilities, making inferences about underlying patterns (e.g., "AI struggles with niche topics because training data underrepresents them").</div>
+                    </div>
+
+                    <h3>Technology/Digital Literacy</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS CCR Technology 2</div>
+                        <div class="standard-description">Use technology and digital resources to conduct research, solve problems, and create original works.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use AI technology to conduct systematic research about AI capabilities, solving the problem of understanding system boundaries, creating original documentation revealing patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS CCR Technology 4</div>
+                        <div class="standard-description">Evaluate the effectiveness and appropriateness of digital tools and resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part B investigations specifically evaluate AI effectiveness across different knowledge domains, determining appropriateness: Where is AI a useful tool? Where might human expertise be more appropriate?</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS CCR Technology 6</div>
+                        <div class="standard-description">Demonstrate ethical use of information and technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students demonstrate ethical investigation practices: honest documentation without fabricating results, appropriate use of AI for learning rather than misuse, respecting the tool as a learning resource.</div>
+                    </div>
+                </div>
+            </div>
+<!-- ============================================================
+     INSTRUCTIONS: Two insertions needed in UAI0205_Standards.html
+     
+     INSERTION 1: In the <select> dropdown, after the Mississippi option:
+     
+        <option value="mississippi">Mississippi</option>
+        [INSERT HERE]
+        <option value="ccss">Common Core...
+     
+     Add this line:
+        <option value="tennessee">Tennessee</option>
+     
+     INSERTION 2: In the content area, after the closing </div> of the
+     Mississippi section (id="mississippi") and before the opening
+     <div id="ccss" ...> section, insert the full block below.
+     ============================================================ -->
+
+            <!-- Tennessee -->
+            <div id="tennessee" class="standards-content">
+                <div class="standard-section">
+                    <h2>Tennessee Academic Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 is a hands-on inquiry lab directly aligned with Tennessee's K-12 Computer Science Standards, which are now a graduation requirement. The lab's systematic investigation of AI capabilities through structured experimentation maps to Tennessee's CS, ELA, and scientific inquiry standards.
+                    </div>
+
+                    <h3>Computer Science – Impacts of Computing</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.IC.1</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> By discovering AI's strengths (quick responses, broad common knowledge) and limitations (niche topics, recent events, local knowledge), students can evaluate where AI deployment benefits people and where reliance on it may cause harm. Discovering that AI performs unequally across knowledge domains raises questions about who benefits and who is left out.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.IC.2</div>
+                        <div class="standard-description">Analyze how computing innovations influence and are influenced by the cultural, economic, and social contexts in which they are designed and used.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students discover that AI's knowledge boundaries reflect the cultural and economic contexts of its training data: mainstream cultural topics (popular movies, well-known history) are better represented than niche or local knowledge. This reveals how social context shapes what AI systems know and don't know.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.IC.3</div>
+                        <div class="standard-description">Evaluate the beneficial and harmful effects of computing innovations on society, economy, and culture.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Hands-on experimentation gives students concrete evidence for evaluating AI's effects: beneficial (democratizing access to common knowledge, enabling quick structured responses) and harmful (knowledge gaps may disadvantage users in niche domains, confident-sounding incorrect responses may mislead).</div>
+                    </div>
+
+                    <h3>Computer Science – Algorithms, Innovation & Technology</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.AIT.1</div>
+                        <div class="standard-description">Identify and define problems and form significant questions for investigation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The lab's core structure — students formulate their own investigation questions ("Does structure improve AI responses?" "What knowledge does AI have vs. lack?") — directly develops this standard. Students move from vague curiosity to testable questions, the foundation of computational inquiry.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.AIT.2</div>
+                        <div class="standard-description">Develop a plan to use technology to find a solution and create projects.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop systematic investigation plans: choosing which prompts to test, deciding which domains to explore in Part B, organizing their documentation approach. This is applied technology planning with a real investigative goal.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.AIT.3</div>
+                        <div class="standard-description">Determine the best technology and appropriate tool to address a variety of tasks and problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> A central insight of this lab is recognizing when AI is (and isn't) the appropriate tool. Part B specifically requires students to assess AI's fit for different knowledge tasks, developing judgment about appropriate tool selection — a key outcome of the investigation.</div>
+                    </div>
+
+                    <h3>Computer Science – Digital Citizenship</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CS.9-12.DC.1</div>
+                        <div class="standard-description">Advocate, demonstrate, and routinely practice safe, legal, and responsible use of information and technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students practice responsible AI use: submitting genuine investigative prompts, documenting observations honestly, using the tool for educational investigation rather than misuse. Discovering AI's limitations reinforces responsible use — including knowing when AI output needs verification.</div>
+                    </div>
+
+                    <h3>Science – Scientific Inquiry Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.Science.SEP.1</div>
+                        <div class="standard-description">Asking Questions and Defining Problems: Formulate testable questions based on observation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The investigation begins by formulating testable questions about AI behavior — "Does a structured prompt produce a more useful response than a vague one?" "Does AI know more about mainstream or niche topics?" — directly applying scientific questioning to computational systems.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.Science.SEP.3</div>
+                        <div class="standard-description">Planning and Carrying Out Investigations: Plan and conduct investigations to produce data as the basis for evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Both investigation parts follow explicit scientific methodology: plan the test (choose prompts, select domains), conduct systematically (run controlled comparisons, multiple trials), produce data (AI responses across conditions) that serve as evidence for pattern claims in Lesson 2.7.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.Science.SEP.4</div>
+                        <div class="standard-description">Analyzing and Interpreting Data: Analyze data to make valid and reliable claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students analyze AI response data systematically: comparing quality across prompt structures, identifying patterns in knowledge domains, assessing consistency across trials, and drawing reliable claims about what the evidence shows — core scientific analysis applied to computational systems.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.Science.SEP.7</div>
+                        <div class="standard-description">Engaging in Argument from Evidence: Construct arguments supported by empirical evidence and scientific reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation prepares students to make evidence-based arguments in Lesson 2.7: "AI responds better to structured prompts — across five trials, structured prompts consistently produced more comprehensive responses than vague prompts on the same topic." Empirical evidence from systematic testing supports the argument.</div>
+                    </div>
+
+                    <h3>ELA – Writing and Research</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.ELA.W.9-10.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas and information clearly and accurately.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires students to write clearly about complex observations — explaining what was tested, what was observed, and what patterns emerged across both investigation phases. This is applied informational writing about a technical subject.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.ELA.W.9-10.7</div>
+                        <div class="standard-description">Conduct short research projects to answer a question, drawing on several sources and generating additional related, focused questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The 40-minute investigation is a structured research project with two driving questions, drawing on multiple experimental trials as evidence sources. As students discover patterns, they naturally generate follow-up questions — "Why does AI struggle more here than there?" — extending the inquiry organically.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">TN.ELA.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires sustained collaborative discussion throughout the lab: partners propose what to test, share observations about AI responses, compare findings, build on each other's insights, and jointly develop understanding of capability patterns.</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Common Core -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 emphasizes systematic documentation, observational writing, and collaborative investigation—core ELA skills applied to understanding technological systems through scientific inquiry.
+                    </div>
+
+                    <h3>Writing Standards (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas, concepts, and information clearly and accurately through the effective selection, organization, and analysis of content.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires students to clearly record observations, organize findings across two investigation types (Part A: prompt structure, Part B: knowledge boundaries), and explain patterns in AI capabilities through analytical writing.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2.A</div>
+                        <div class="standard-description">Introduce a topic; organize complex ideas, concepts, and information to make important connections and distinctions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students introduce investigation topics clearly ("Testing structured vs. unstructured prompts"), organize observations systematically, and make connections between prompt design and response quality, distinguishing patterns from anomalies.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2.B</div>
+                        <div class="standard-description">Develop the topic with well-chosen, relevant, and sufficient facts, extended definitions, concrete details, quotations, or other information and examples appropriate to the audience's knowledge of the topic.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Documentation protocol requires specific examples of AI outputs, concrete details about observed patterns (e.g., "When I asked 'explain photosynthesis' AI gave a vague 3-sentence answer, but 'explain photosynthesis in exactly 100 words' yielded a comprehensive structured response"), and sufficient evidence to support claims about AI capabilities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2.C</div>
+                        <div class="standard-description">Use appropriate and varied transitions to link the major sections of the text, create cohesion, and clarify the relationships among complex ideas and concepts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use transitions to connect observations across investigations: "Similarly, in testing knowledge boundaries..." "In contrast to mainstream topics..." "This pattern suggests..." linking findings cohesively.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2.D</div>
+                        <div class="standard-description">Use precise language and domain-specific vocabulary to manage the complexity of the topic.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop and use precise technical vocabulary: "structured prompts," "knowledge boundaries," "training data," "pattern recognition," "response quality," managing complexity through appropriate terminology.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.7</div>
+                        <div class="standard-description">Conduct short as well as more sustained research projects to answer a question or solve a problem; narrow or broaden the inquiry when appropriate; synthesize multiple sources on the subject, demonstrating understanding of the subject under investigation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The 40-minute lab constitutes sustained research investigating AI capabilities through two complementary approaches. Students narrow inquiry by testing specific variables (prompt structure in Part A, knowledge domains in Part B), then synthesize observations from multiple experimental trials to demonstrate understanding of what affects AI performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.9</div>
+                        <div class="standard-description">Draw evidence from literary or informational texts to support analysis, reflection, and research.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students draw evidence from AI response "texts" to support analysis of capability patterns, reflecting on what observations reveal about training data's role, using evidence from systematic experimentation to support research conclusions.</div>
+                    </div>
+
+                    <h3>Speaking and Listening Standards (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based experimentation requires continuous collaboration as students compare observations, discuss patterns, and build shared understanding of AI capabilities and limitations through sustained dialogue.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study; explicitly draw on that preparation by referring to evidence from texts and other research on the topic or issue to stimulate a thoughtful, well-reasoned exchange of ideas.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students come to collaborative discussions prepared with observations from their experimental trials, explicitly referring to specific AI outputs as evidence: "When I tested this prompt, AI responded with..." stimulating analysis of patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that relate the current discussion to broader themes or larger ideas; actively incorporate others into the discussion; and clarify, verify, or challenge ideas and conclusions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> As students observe AI responses, they naturally pose questions connecting specific findings to broader concepts: "Does this pattern mean training data determines all AI capabilities?" "If AI struggles here, what other topics might show similar gaps?" Partners verify observations and challenge interpretations collaboratively.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives, summarize points of agreement and disagreement, and, when warranted, qualify or justify their own views and understanding and make new connections in light of the evidence and reasoning presented.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> When partners observe different patterns or interpret findings differently, students respond thoughtfully: summarizing what they agree on ("AI does respond better to structured prompts"), acknowledging disagreements ("but we're seeing different quality in these niche topics"), and justifying views with experimental evidence.</div>
+                    </div>
+
+                    <h3>Reading Standards for Informational Text (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.1</div>
+                        <div class="standard-description">Cite strong and thorough textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students cite specific AI outputs as textual evidence supporting analysis of capabilities, making inferences about underlying causes: "AI provided only vague information about this local event (explicit), suggesting training data underrepresents local knowledge (inference)."</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.3</div>
+                        <div class="standard-description">Analyze how the author unfolds an analysis or series of ideas or events, including the order in which the points are made, how they are introduced and developed, and the connections that are drawn between them.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students analyze how AI "unfolds" responses: examining whether AI provides structured information or vague statements, how AI introduces topics, what connections AI makes (or fails to make) between concepts, revealing system capabilities through response structure analysis.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGSS -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 is fundamentally a scientific investigation, emphasizing authentic science and engineering practices including systematic observation, controlled experimentation, data collection, pattern analysis, and evidence-based reasoning about computational systems.
+                    </div>
+
+                    <h3>Science and Engineering Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 1: Asking Questions and Defining Problems</div>
+                        <div class="standard-description">Ask questions that arise from examining models or a theory to clarify relationships. Define a design problem that can be solved through the development of an object, tool, process or system and includes multiple criteria and constraints, including scientific knowledge that may limit possible solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students formulate investigative questions arising from theoretical understanding (AI learns from training data): "How does structure affect AI responses?" and "What knowledge boundaries does AI have?" They define investigation problems that can be solved through systematic experimentation, considering constraints (40-minute time limit, need for controlled comparisons).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 3: Planning and Carrying Out Investigations</div>
+                        <div class="standard-description">Plan an investigation individually and collaboratively, and in the design: identify independent and dependent variables and controls, what tools are needed to do the gathering, how measurements will be recorded, and how many data are needed to support a claim. Conduct an investigation and/or evaluate and/or revise the experimental design to produce data to serve as the basis for evidence that meets the goals of the investigation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students plan investigations collaboratively (choosing prompts, selecting domains), identifying variables: Part A manipulates prompt structure (independent) to observe response quality (dependent); Part B manipulates topic domain (independent) to observe knowledge depth (dependent). Students select tools (AI interface, documentation system), determine measurement approach (qualitative assessment of response quality), and decide how many trials support claims. They conduct systematic experiments, revising approach if initial trials don't yield clear patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 4: Analyzing and Interpreting Data</div>
+                        <div class="standard-description">Analyze data using tools, technologies, and/or models (e.g., computational, mathematical) to make valid and reliable scientific claims or determine an optimal design solution. Consider limitations of data analysis (e.g., measurement error), and/or seek to improve precision and accuracy of data with better technological tools and methods.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students analyze AI response data using comparative methods, identifying patterns in how structure affects quality and which knowledge domains show strength vs. weakness. They consider limitations: "Is this one odd response representative, or do I need more trials?" "Am I interpreting response quality consistently?" Students improve precision by running multiple trials and establishing clearer criteria for assessing responses.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 5: Using Mathematics and Computational Thinking</div>
+                        <div class="standard-description">Create algorithms (a series of ordered steps) to solve a problem. Apply mathematical concepts and/or processes (e.g., ratio, rate, percent, basic operations, simple algebra) to scientific and engineering questions and problems. Use digital tools (e.g., computers) to analyze very large data sets for patterns and trends.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students observe computational systems (AI) in action, documenting how algorithmic pattern recognition produces variable outputs based on prompts and training. They develop investigation algorithms: (1) formulate prompt, (2) submit to AI, (3) observe response, (4) assess quality, (5) document patterns, (6) compare across conditions. While not using formal mathematics, students make comparative assessments (better/worse, more/less detailed) about response quality.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 6: Constructing Explanations and Designing Solutions</div>
+                        <div class="standard-description">Construct an explanation using models or representations. Apply scientific ideas, principles, and/or evidence to provide an explanation of phenomena and solve design problems, taking into account possible unanticipated effects.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students construct explanations for observed patterns using mental models of how AI works: "AI responds better to structured prompts because structure helps the pattern-matching system know what to retrieve." "AI knows mainstream topics better because training data contains more examples of these topics." Explanations apply principles learned in previous lessons (training data determines capabilities).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 7: Engaging in Argument from Evidence</div>
+                        <div class="standard-description">Construct, use, and/or present an oral and written argument supported by empirical evidence and scientific reasoning to support or refute an explanation or a model for a phenomenon or a solution to a problem. Make and defend a claim based on evidence about the natural world or the effectiveness of a design solution that reflects scientific knowledge and student-generated evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation prepares students to construct evidence-based arguments (in Lesson 2.7 discussions) about AI capabilities: "AI performs better with structured prompts—evidence: across 5 trials, structured prompts consistently yielded more comprehensive responses." Students defend claims using empirical evidence from systematic experimentation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 8: Obtaining, Evaluating, and Communicating Information</div>
+                        <div class="standard-description">Critically read scientific literature adapted for classroom use to determine the central ideas or conclusions of a text; trace and evaluate the argument and specific claims in a text, including the validity of the reasoning as well as the relevance and sufficiency of the evidence. Communicate scientific and/or technical information or ideas (e.g. about phenomena and/or the process of development and the design and performance of a proposed process or system) in multiple formats.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students obtain information through direct experimentation with computational systems, evaluate AI outputs for patterns and quality (Is this response accurate? Comprehensive? Relevant?), assess sufficiency of evidence (Do I need more trials to support this pattern?), and communicate findings through field journal documentation that will inform class discussion.</div>
+                    </div>
+
+                    <h3>Crosscutting Concepts</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Patterns</div>
+                        <div class="standard-description">Observed patterns of forms and events guide organization and classification, and they prompt questions about relationships and the factors that influence them. Different patterns may be observed at each of the scales at which a system is studied and can provide evidence for causality in explanations of phenomena.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students observe multiple pattern types: how prompt structure affects responses (structured prompts ? clearer outputs), how training data affects knowledge boundaries (common topics ? strong knowledge, niche topics ? weak knowledge), and meta-patterns in AI capabilities (system performs better when tasks match training conditions). Patterns provide evidence for causal explanations: training data determines what AI knows.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Cause and Effect: Mechanism and Explanation</div>
+                        <div class="standard-description">Events have causes, sometimes simple, sometimes multifaceted. A major activity of science is investigating and explaining causal relationships and the mechanisms by which they are mediated. Cause and effect relationships may be used to predict phenomena in natural or designed systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students identify cause-effect relationships through experimentation: structured prompts (cause) ? clearer responses (effect); common training data (cause) ? stronger knowledge (effect); rare topics (cause) ? weaker performance (effect). Understanding these mechanisms helps predict: "AI will likely struggle with this obscure topic because training data probably underrepresents it."</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Systems and System Models</div>
+                        <div class="standard-description">Systems may interact with other systems; they may have sub-systems and be a part of larger complex systems. Models can be used to predict the behavior of a system.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop mental models of AI systems through observation: AI is a system that takes inputs (prompts), processes through learned patterns (subsystem: training data + algorithms), and produces outputs (responses). This model predicts behavior: clearer inputs and well-trained domains yield better outputs; vague inputs and rare domains yield weaker outputs.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Structure and Function</div>
+                        <div class="standard-description">The way in which an object or living organism is shaped and its substructure determine many of its properties and functions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students discover how AI system structure (trained on text data, uses pattern matching) determines its functions and limitations: good at text tasks with training data coverage, struggles with tasks requiring knowledge beyond training, responsive to prompt structure that matches training patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Stability and Change</div>
+                        <div class="standard-description">Much of science deals with constructing explanations of how things change and how they remain stable. Explanations of stability and change in natural or designed systems can be constructed by examining the changes over time and processes at different scales.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students observe stability in AI behavior: consistent patterns across trials (stable response to similar prompts, reliable knowledge gaps in underrepresented domains). This stability reflects the unchanging nature of training data—AI capabilities remain stable unless the system is retrained with new data.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 develops hands-on experience with AI systems through systematic experimentation, building both technical understanding and critical evaluation skills essential for digital age learners.
+                    </div>
+
+                    <h3>1. Empowered Learner</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1a. Articulate and set personal learning goals</div>
+                        <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them and reflect on the learning process itself to improve learning outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students set investigation goals (understanding AI capabilities), develop strategies (systematic prompt testing, domain comparison), and reflect on what they learned about AI through the experimental process.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1b. Build networks and customize learning environments</div>
+                        <div class="standard-description">Students build networks and customize their learning environments in ways that support the learning process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students actively experiment with AI, customizing prompts and investigation approaches to explore capabilities at their own pace, following curiosity to areas of personal interest.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1c. Use technology to seek feedback</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use AI responses as feedback to refine their prompts: if responses are vague, students adjust to more structured prompts, iteratively improving their ability to elicit useful outputs through trial and refinement.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1d. Understand fundamental concepts of technology operations</div>
+                        <div class="standard-description">Students understand the fundamental concepts of technology operations, demonstrate the ability to choose, use and troubleshoot current technologies and are able to transfer their knowledge to explore emerging technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Through direct experimentation, students develop understanding of how AI systems operate—specifically how training data and prompt structure affect performance—fundamental concepts transferable to understanding other AI technologies.</div>
+                    </div>
+
+                    <h3>3. Knowledge Constructor</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3a. Plan and employ effective research strategies</div>
+                        <div class="standard-description">Students plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students employ systematic research strategies (comparing structured vs. unstructured prompts, testing across domains, running multiple trials) to gather information about AI capabilities, using controlled experimentation as their research methodology.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3b. Evaluate the accuracy, perspective, credibility and relevance of information</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Part B specifically requires students to evaluate AI knowledge accuracy across domains, assessing credibility by testing topics they know about, determining relevance by comparing AI responses to their information needs, identifying where AI is reliable vs. where it struggles.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3c. Curate information from digital resources</div>
+                        <div class="standard-description">Students curate information from digital resources using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation requires curating AI outputs across investigations, organizing evidence that demonstrates patterns and connections (e.g., collecting examples showing how prompt structure affects quality, gathering evidence of knowledge boundaries across domains).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3d. Build knowledge by actively exploring real-world issues</div>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students actively explore the real-world question "What can AI actually do?" through hands-on experimentation, developing theories about how training data affects capabilities and testing these theories through systematic investigation.</div>
+                    </div>
+
+                    <h3>4. Innovative Designer</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">4a. Know and use a deliberate design process</div>
+                        <div class="standard-description">Students know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts or solving authentic problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use deliberate experimental design (systematic prompt variation, controlled testing across domains, documented observation) to test theories about AI capabilities, following a structured process: formulate hypothesis ? design test ? observe results ? document patterns ? refine understanding.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">4b. Select and use digital tools</div>
+                        <div class="standard-description">Students select and use digital tools to plan and manage a design process that considers design constraints and calculated risks.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students select appropriate investigation tools (AI interface for testing, documentation systems for recording) and manage the design process considering constraints (40-minute time limit requires prioritizing which prompts to test, which domains to explore).</div>
+                    </div>
+
+                    <h3>5. Computational Thinker</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5a. Formulate problem definitions</div>
+                        <div class="standard-description">Students formulate problem definitions suited for technology-assisted methods such as data analysis, abstract models and algorithmic thinking in exploring and finding solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students formulate investigative problems (testing structure effects, mapping knowledge boundaries) suited to systematic AI experimentation, breaking down the abstract question "What can AI do?" into testable, data-generating investigations.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5b. Collect data or identify relevant data sets</div>
+                        <div class="standard-description">Students collect data or identify relevant data sets, use digital tools to analyze them, and represent data in various ways to facilitate problem-solving and decision-making.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students systematically collect data (AI outputs across conditions), document patterns through field journals, and organize findings (comparing prompt types, categorizing knowledge strengths/weaknesses) to support analysis and evidence-based conclusions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5c. Break problems into component parts</div>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students break "understanding AI capabilities" into two component investigations (Part A: prompt structure effects, Part B: knowledge boundaries), examining each separately to understand the whole system. They develop descriptive models: "AI works like a pattern-matching system trained on data—it performs well when inputs and topics match training conditions."</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5d. Understand how automation works</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps to create and test automated solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students observe automated response generation in action, developing understanding of how AI algorithms process different prompts and access different knowledge domains. They understand the automated sequence: input prompt ? pattern matching against training data ? generated response based on learned patterns.</div>
+                    </div>
+
+                    <h3>6. Creative Communicator</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">6d. Publish or present content</div>
+                        <div class="standard-description">Students publish or present content that customizes the message and medium for their intended audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation prepares content (observations, evidence, patterns) for later presentation in class discussions (Lesson 2.7), with students customizing how they organize and express findings for peer and teacher audiences.</div>
+                    </div>
+
+                    <h3>7. Global Collaborator</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">7c. Contribute constructively to project teams</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Pair-based lab work requires students to collaborate on experiments, assuming complementary roles (one might prompt while another documents), share observations, compare findings, and work toward shared understanding of AI capabilities—all contributing to the common goal of understanding the system.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">7d. Explore local and global issues</div>
+                        <div class="standard-description">Students explore local and global issues and use collaborative technologies to work with others to investigate solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI capabilities connects to global issues: How should AI be deployed responsibly? Where are human skills still essential? Students use collaborative technologies (shared documentation, partner discussion) to investigate these questions through hands-on experimentation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5 provides direct, hands-on experience investigating AI system capabilities—a core computer science concept increasingly central to modern computing and essential for understanding contemporary technology.
+                    </div>
+
+                    <h3>Computing Systems</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-CS-01</div>
+                        <div class="standard-description">Explain how abstractions hide the underlying implementation details of computing systems embedded in everyday objects.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students interact with AI through a simple chat interface (abstraction) while discovering underlying implementation details through experimentation: the system learned from training data, uses pattern recognition, and has capabilities directly tied to what it was trained on.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-CS-02</div>
+                        <div class="standard-description">Compare levels of abstraction and interactions between application software, system software, and hardware layers.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students work at the application layer (chat interface) to understand how software processes inputs (prompts) through trained patterns (system layer) to generate outputs, observing how different abstraction layers work together in AI systems.</div>
+                    </div>
+
+                    <h3>Data and Analysis</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-09</div>
+                        <div class="standard-description">Translate between different bit representations of real-world phenomena, such as characters, numbers, and images.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> While not working directly with bits, students observe how AI translates between representations: text prompts (input representation) are processed through learned patterns (internal representation) to generate text responses (output representation).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-11</div>
+                        <div class="standard-description">Create interactive data visualizations using software tools to help others better understand real-world phenomena.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation creates organized records (structured data) that help others understand the phenomenon of AI capabilities and limitations, making abstract computational behavior visible through systematic evidence.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-12</div>
+                        <div class="standard-description">Create computational models that represent the relationships among different elements of data collected from a phenomenon or process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students develop mental models showing relationships between variables: prompt structure affects response quality, training data coverage determines knowledge depth, topic popularity correlates with AI performance—all based on collected experimental data revealing systematic relationships.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-05</div>
+                        <div class="standard-description">Use data analysis tools and techniques to identify patterns in data representing complex systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students use systematic observation (a data analysis technique) to identify patterns in AI output data: structured prompts consistently produce better responses, mainstream topics yield stronger knowledge, recent information shows gaps—analyzing how the complex system of machine learning produces variable performance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-06</div>
+                        <div class="standard-description">Select data collection tools and techniques to generate data sets that support a claim or communicate information.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students select documentation techniques (recording specific prompts, noting response quality on defined criteria, comparing across controlled conditions, running multiple trials) to generate data sets supporting claims about AI capabilities: "Structured prompts improve response quality" supported by comparative evidence across trials.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-07</div>
+                        <div class="standard-description">Evaluate the ability of models and simulations to test and support the refinement of hypotheses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students evaluate AI system responses across different conditions to test hypotheses: "Does structure improve responses?" (test with varied structure levels) "Does training data determine knowledge boundaries?" (test across common vs. niche domains). Results refine understanding of what affects AI performance.</div>
+                    </div>
+
+                    <h3>Algorithms and Programming</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-AP-13</div>
+                        <div class="standard-description">Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students create investigation "prototypes" (experimental designs) using algorithms (systematic procedures: formulate prompt ? test ? observe ? document ? compare) to solve the computational problem of understanding AI capabilities, leveraging prior knowledge from Lessons 2.3-2.4.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-AP-17</div>
+                        <div class="standard-description">Decompose problems into smaller components through systematic analysis, using constructs such as procedures, modules, and/or objects.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students decompose "understanding AI capabilities" into smaller components through systematic analysis: Part A (prompt structure module) and Part B (knowledge boundary module), each addressing a specific aspect of the larger problem.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-AP-18</div>
+                        <div class="standard-description">Create artifacts by using procedures within a program, combinations of data and procedures, or independent but interrelated programs.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation is an artifact created using systematic procedures (investigation protocol), combining data (AI outputs) with procedures (comparative analysis), creating an independent product that interrelates with class data collection for Lesson 2.7.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students directly observe and document how AI systems respond to different inputs, gaining concrete understanding of AI capabilities and limitations that drive real-world applications from search engines to chatbots to content generation tools.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-16</div>
+                        <div class="standard-description">Demonstrate code reuse by creating programming solutions using libraries and APIs.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> While not writing traditional code, students "reuse" investigation procedures across different conditions (applying the same systematic approach to different prompts, different domains), demonstrating the principle that standardized methods can be applied to varied contexts.</div>
+                    </div>
+
+                    <h3>Impacts of Computing</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> By understanding AI capabilities and limitations firsthand, students gain foundation for evaluating computing impacts: Is AI deployment appropriate for different applications? How might relying on AI affect economic practices (job markets)? What ethical issues arise from AI knowledge gaps?</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Discovering that AI has knowledge gaps in niche topics, local information, and underrepresented domains reveals equity deficits: not all users benefit equally from AI systems. This raises questions about how training data could be improved to reduce these disparities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-29</div>
+                        <div class="standard-description">Explain the privacy concerns related to the collection and generation of data through automated processes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding that AI was trained on data "from the internet" raises questions about data collection: Whose text was used? Was permission obtained? How does automated data collection for AI training relate to privacy? Students connect hands-on experience to broader privacy implications.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-27</div>
+                        <div class="standard-description">Predict how computational innovations that have revolutionized aspects of our culture might evolve.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding current AI capabilities and limitations through direct experimentation helps students predict evolution: Which capabilities might improve with more diverse training data? Which limitations might be more fundamental? How might AI change education, work, and information access as capabilities expand?</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-28</div>
+                        <div class="standard-description">Debate laws and regulations that impact the development and use of software.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Discovering AI limitations (knowledge gaps, sensitivity to prompt design, training data boundaries) provides grounding for debates about AI regulation: Should there be requirements about training data diversity? Should AI systems disclose their limitations? Where should AI use be restricted?</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies State Standards</h2>
+
+                    <div class="alignment-note">
+                        Lesson 2.5's systematic investigation methodology aligns with C3's Inquiry Arc, particularly in developing questions, gathering evidence through investigation, evaluating sources, and preparing for evidence-based communication and civic action.
+                    </div>
+
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question represents key ideas in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> The driving questions "How does AI respond to different prompts?" and "What are AI's knowledge boundaries?" represent key ideas in technology literacy, digital citizenship, and understanding automated systems that increasingly shape society, economy, and civic life.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D1.2.9-12</div>
+                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts and ideas associated with a compelling question.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> When partner pairs observe different patterns or interpret findings differently, they must explain their reasoning: "I think this shows AI struggles with recent events" vs. "I think this specific topic is just not well-covered." Reconciling different interpretations develops skills in weighing evidence.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions, taking into consideration multiple points of view represented in the sources, the types of sources available, and the potential uses of the sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students determine that direct experimentation with AI across varied conditions provides the evidence needed to answer questions about capabilities and limitations. They consider "multiple points of view" by testing AI on diverse topics, recognizing that one trial doesn't represent the whole system—multiple "sources" (trials) are needed.</div>
+                    </div>
+
+                    <h3>Dimension 2: Applying Disciplinary Tools and Concepts</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI capabilities reveals economic incentives and policy implications: Companies are incentivized to train AI on popular topics (benefiting mainstream users) but may underinvest in niche domains (disadvantaging specialized users). Students see how technological design choices create winners and losers.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.14.9-12</div>
+                        <div class="standard-description">Analyze historical, contemporary, and emerging means of changing societies, promoting the common good, and protecting rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> AI represents an emerging means of changing society (information access, work automation, content creation). Understanding its capabilities and limitations helps students analyze whether AI promotes common good (democratizing knowledge) or creates new inequities (knowledge gaps disadvantaging some groups).</div>
+                    </div>
+
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroboration to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students gather information from multiple "sources" (different prompt types, different knowledge domains, different trials), considering context (common vs. niche topics, structured vs. vague prompts) to understand what each reveals about AI. Corroboration comes from running multiple trials to confirm patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students evaluate AI response credibility by examining quality, consistency, and accuracy across different domains and prompt structures. They essentially become "experts" evaluating this source through systematic testing: Where does AI provide credible information? Where should it not be trusted?</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support the validity of an argument or to detect inconsistencies in evidence in order to revise or strengthen claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Comparing AI responses across conditions helps students detect patterns and inconsistencies: "AI gave detailed responses for mainstream topics but struggled with niche ones." Multiple trials (sources) strengthen or weaken claims about AI capabilities, requiring students to weigh evidence systematically.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.4.9-12</div>
+                        <div class="standard-description">Refine claims and counterclaims attending to precision, significance, and knowledge conveyed through the claim while pointing out the strengths and limitations of both.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> When students make claims ("AI responds better to structured prompts"), they must refine based on evidence: adding precision ("structured prompts with specific word counts yield more comprehensive responses"), acknowledging limitations ("but this pattern wasn't consistent for creative tasks"), strengthening arguments through careful observation.</div>
+                    </div>
+
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Field journal documentation prepares students to construct arguments (in Lesson 2.7 discussions) about AI capabilities using precise claims supported by evidence from multiple experimental trials. Students learn to acknowledge weaknesses: "I only tested 3 prompts in this category, so this pattern might not be fully representative."</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using sound reasoning, correct sequence (linear or non-linear), examples, and details with significant and pertinent information and data, while acknowledging the strengths and weaknesses of the explanation given its purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Documentation requires constructing explanations for observed patterns using sound reasoning ("AI knows mainstream topics better because training data contains more examples"), sequencing observations logically, providing specific examples from trials, and acknowledging limitations in scope or sample size.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences and venues outside the classroom using print and oral technologies and digital technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Students prepare documentation that will be shared in class discussions (Lesson 2.7), adapting their observations for peer audiences. The investigation connects to real-world venues: understanding AI capabilities is relevant to anyone using these technologies for school, work, or personal information needs.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems; instances of such problems in multiple contexts; and challenges and opportunities faced by those trying to address these problems over time and place.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI capabilities and limitations through hands-on investigation provides foundation for analyzing social problems through multiple lenses: technological (system design constraints), economic (unequal benefits across user groups), ethical (appropriate deployment contexts), civic (regulation needs). Students understand characteristics and causes: AI limitations stem from training data boundaries, creating challenges for equitable access and opportunities for improvement through better training.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems by engaging in self-reflection, strategy identification, and complex causal reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 2.5 Alignment:</strong> Understanding AI strengths and limitations enables informed action: students can make better choices about when to use AI (leveraging strengths), when to seek human expertise (addressing limitations), and how to advocate for better AI systems (pushing for more diverse training data, clearer capability disclosures). Self-reflection about their own observations prepares informed, strategic technology use.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- End content -->
+    </div> <!-- End container -->
+
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
